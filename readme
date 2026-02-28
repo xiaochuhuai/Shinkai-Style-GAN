@@ -1,0 +1,122 @@
+# 🎨 Shinkai Style GAN (Pix2Pix-based Image Translation)
+
+A GAN-based image-to-image translation project inspired by cinematic anime-style rendering.
+
+This project implements a Pix2Pix-style conditional GAN with perceptual loss and PatchGAN discriminator to transform smooth images into stylized anime-like outputs.
+
+---
+
+# 📌 Project Overview
+
+This project explores:
+
+- Conditional GAN for paired image translation
+- Perceptual loss integration (VGG19)
+- PatchGAN discriminator stability
+- Multi-loss balancing (GAN + L1 + Perceptual)
+
+The goal is to investigate how adversarial training improves stylization strength compared to L1-only models.
+
+---
+
+# 🧠 Model Architecture
+
+## Generator
+
+- ResNet-based encoder-decoder
+- 6 Residual Blocks
+- Instance Normalization
+- Tanh output layer
+
+## Discriminator
+
+- PatchGAN (70x70 receptive field)
+- InstanceNorm
+- LeakyReLU
+- BCEWithLogitsLoss
+
+---
+
+# 🧮 Loss Function
+
+Total Generator Loss:
+
+G_loss = GAN_loss  
+        + 10 × L1_pixel_loss  
+        + 1 × Perceptual_loss  
+
+Where:
+
+- GAN Loss → Encourages realistic texture generation
+- L1 Loss → Preserves structural similarity
+- Perceptual Loss → Maintains semantic consistency (VGG19 features)
+
+---
+
+# 📊 Experimental Comparison
+
+| Model | Stylization Strength | Edge Sharpness | Stability |
+|-------|---------------------|---------------|------------|
+| L1 Only | Weak | Smooth | Very Stable |
+| L1 + Perceptual | Medium | Improved | Stable |
+| GAN + L1 + Perceptual | Strong | Sharp | Moderate |
+
+---
+
+# ⚙ Training Details
+
+- Image Size: 256x256
+- Batch Size: 4
+- Epochs: 100
+- Optimizer: Adam (β1=0.5, β2=0.999)
+- Learning Rate: 2e-4
+- GPU: CUDA recommended
+
+---
+
+# 🚀 Usage
+
+## Training
+
+python train_gan.py
+
+## Inference
+
+python infer.py input.jpg output.jpg
+
+---
+
+# 📈 Observations
+
+1. GAN training unstable during first 10 epochs.
+2. Discriminator overpowering causes mode collapse.
+3. Proper balancing between L1 and GAN loss critical.
+4. PatchGAN improves local texture realism significantly.
+
+---
+
+# 🔬 Future Work
+
+- Spectral Normalization for D
+- Multi-scale Discriminator
+- WGAN-GP Stabilization
+- 512px training
+- FID score evaluation
+- Unpaired training (CycleGAN variant)
+
+---
+
+# 👤 Author
+
+Xiao jieen
+
+---
+
+# 🏷 Skills Demonstrated
+
+- GAN architecture implementation
+- Adversarial training stabilization
+- Loss function engineering
+- PyTorch model design
+- Dataset structuring
+- Model deployment (GUI + EXE packaging)
